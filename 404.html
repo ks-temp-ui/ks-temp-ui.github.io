@@ -9,8 +9,7 @@ permalink: /404.html
     <script>
       // Single Page Application redirect for GitHub Pages
       (function () {
-        var isRootDomain = window.location.hostname.endsWith('.github.io') && window.location.hostname.split('.').length === 3;
-        var pathSegmentsToKeep = isRootDomain ? 0 : 1;
+        var pathSegmentsToKeep = 1;
         var l = window.location;
         l.replace(
           l.protocol +
