@@ -1,30 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="https://www.krzysztofsauermann.pl/logo.413c28052ef39e67.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KS Auth - Dummy Client</title>
-    <!-- Start Single Page Apps for GitHub Pages -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4F5F9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>KS List</title>
+    <!-- Start HashRouter SPA Support for GitHub Pages -->
     <script type="text/javascript">
-      // Single Page Apps for GitHub Pages
-      // MIT License
-      // https://github.com/rafgraph/spa-github-pages
-      // Decodes the redirect query string back into clean browser history
+      // Normalizes direct paths (e.g. OIDC /callback?code=...&state=...) into HashRouter URLs (#/...)
       (function(l) {
-        if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) { 
-            return s.replace(/~and~/g, '&')
-          }).join('?');
-          window.history.replaceState(null, null,
-              l.pathname.slice(0, -1) + decoded + l.hash
-          );
+        var cleanPath = l.pathname;
+        if (cleanPath && cleanPath !== '/' && cleanPath !== '/index.html') {
+          var route = cleanPath.replace(/^\/+/, '');
+          var hashPart = l.hash && l.hash.indexOf('#/') === 0 ? '' : l.hash;
+          window.history.replaceState(null, '', '/#/' + route + (l.search || '') + hashPart);
+        } else if (l.hash && l.hash.indexOf('~and~') !== -1) {
+          var normalized = l.hash.replace('&', '?').replace(/~and~/g, '&');
+          window.history.replaceState(null, '', '/' + normalized);
         }
-      }(window.location))
+      }(window.location));
     </script>
-    <!-- End Single Page Apps for GitHub Pages -->
-    <script type="module" crossorigin src="./assets/index-Cznpj6bq.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Camc941y.css">
+    <!-- End HashRouter SPA Support for GitHub Pages -->
+    <script type="module" crossorigin src="/assets/index-d3SLAGuf.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-9JazNkgK.css">
   </head>
   <body>
     <div id="root"></div>
